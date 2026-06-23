@@ -1,3 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #5a1e76;
+  --color-secondary: #2b0040;
+  --color-g12: #e2be00;
+  --color-g11: #bcdbf9;
+  --color-g10: #48d2fe;
+}

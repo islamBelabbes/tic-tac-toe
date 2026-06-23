@@ -1,6 +1,12 @@
 import tictactoe from "./assets/tictactoe.png";
-import { cn } from "./util";
-import useTicTacToe from "./useTicTacToe";
+import useTicTacToe, { type Score } from "./hooks/use-tictactoe";
+import { cn } from "./util/util";
+
+type CellsProps = Pick<
+  ReturnType<typeof useTicTacToe>,
+  "cells" | "isGameOver" | "handleClick" | "victory"
+>;
+
 function App() {
   const helpers = useTicTacToe();
 
@@ -25,7 +31,7 @@ function App() {
   );
 }
 
-const Board = ({ score }) => {
+const Board = ({ score }: { score: Score }) => {
   return (
     <div className="flex justify-around">
       <div className="w-[100px] h-[100px] rounded-xl bg-g10 flex flex-col justify-center gap-1 items-center font-bold">
@@ -44,7 +50,7 @@ const Board = ({ score }) => {
   );
 };
 
-const Cells = ({ cells, isGameOver, handleClick, victory }) => {
+const Cells = ({ cells, isGameOver, handleClick, victory }: CellsProps) => {
   return (
     <>
       <div className="grid items-center grid-cols-3 gap-y-2">
@@ -59,7 +65,7 @@ const Cells = ({ cells, isGameOver, handleClick, victory }) => {
               },
               {
                 "text-red-800": isGameOver && !victory,
-              }
+              },
             )}
             onClick={() => handleClick(cell.id)}
           >
